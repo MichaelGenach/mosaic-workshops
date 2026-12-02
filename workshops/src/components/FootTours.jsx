@@ -812,6 +812,61 @@ export default function FootTours({ language = 'he', languageSettings }) {
                 [dir="ltr"] .ft-hero__content {
                     padding-top: 165px;
                 }
+
+                /* =====================================================
+                   HERO REDESIGN: compact title, bold wide subtitle
+                   (same look as the home page hero)
+                   ===================================================== */
+
+                /* ── Desktop / tablet ── */
+                @media (min-width: 601px) {
+                    .ft-hero__content { max-width: 1000px; }
+                    .ft-eyebrow { display: none; }
+                    .ft-hero__title {
+                        font-family: 'Rubik', sans-serif;
+                        font-size: clamp(16px, 2.2vh, 22px);
+                        font-weight: 700; line-height: 1.2;
+                        letter-spacing: 2px; margin-bottom: 14px; opacity: .9;
+                    }
+                    [dir="ltr"] .ft-hero__title { letter-spacing: 4px; text-transform: uppercase; }
+                    .ft-hero__subtitle {
+                        font-size: clamp(28px, 4.6vh, 44px);
+                        font-weight: 700; line-height: 1.3; opacity: 1;
+                        max-width: 900px; margin: 0 auto 2rem;
+                        text-wrap: balance; text-shadow: 0 2px 16px rgba(0,0,0,.7);
+                    }
+                }
+
+                /* ── Mobile ── */
+                @media (max-width: 600px) {
+                    .ft-hero {
+                        height: auto; min-height: 100vh; min-height: 100svh;
+                        justify-content: flex-start; padding-bottom: 24px;
+                    }
+                    .ft-hero__overlay {
+                        background: linear-gradient(to bottom,
+                            rgba(12,8,2,.7) 0%, rgba(16,10,4,.82) 50%, rgba(20,16,10,.97) 100%);
+                    }
+                    .ft-hero__content,
+                    [dir="ltr"] .ft-hero__content {
+                        top: 0; width: 100%; max-width: none; padding: 84px 12px 0;
+                    }
+                    .ft-eyebrow { display: none; }
+                    .ft-hero__title {
+                        font-family: 'Rubik', sans-serif;
+                        font-size: 16px; font-weight: 700; line-height: 1.2;
+                        letter-spacing: 1px; margin-bottom: 10px; opacity: .9;
+                    }
+                    [dir="ltr"] .ft-hero__title {
+                        font-size: 15px; letter-spacing: 3px; text-transform: uppercase;
+                    }
+                    .ft-hero__subtitle {
+                        font-size: 20px; font-weight: 700; line-height: 1.35; opacity: 1;
+                        max-width: none; margin: 0 auto 22px;
+                        text-wrap: pretty; text-shadow: 0 2px 12px rgba(0,0,0,.7);
+                    }
+                    .ft-hero__stats { width: calc(100% - 24px); margin-top: 24px; }
+                }
             `}</style>
         </div>
     );

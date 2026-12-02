@@ -103,6 +103,7 @@ const whatsappNumber = '9720523948920';
 const translations = {
   he: {
     title: 'סדנאות קדרות',
+    subtitle: 'יצירה על גלגל האובניים מול הים בנמל קיסריה – ללא ניסיון קודם',
     icons: ['מרגיע', 'יצירה מקצועית', 'גיבוש והנאה', 'לוקחים הביתה'],
     cta: 'לתיאום סדנה פרטית',
     description: `הזמינו את המשפחה, החברים או הצוות לעולם של יצירה והשראה בסדנת קדרות ייחודית,
@@ -199,6 +200,7 @@ const translations = {
 
   en: {
     title: 'Pottery Workshops',
+    subtitle: "Create on the potter's wheel by the sea at Caesarea Harbor – no experience needed",
     icons: ['Relaxing', 'Pro creation', 'Team bonding', 'Take it home'],
     cta: 'Book a private workshop',
     description: `Invite your family, friends or team to a world of creativity and inspiration in a unique pottery workshop!

@@ -60,6 +60,7 @@ const waLink = (text) => `https://wa.me/${whatsappNumber}?text=${encodeURICompon
 const translations = {
   he: {
     title: 'פעילויות גיבוש לחברות',
+    subtitle: 'סדנאות פסיפס וקדרות שמחברות את הצוות – בנמל קיסריה מול הים, או אצלכם בכל הארץ',
     icons: [
       'חוויה ייחודית',
       'פעילות קבוצתית',
@@ -91,6 +92,7 @@ const translations = {
   },
   en: {
     title: 'Team Building Activities',
+    subtitle: 'Mosaic and pottery workshops that bring your team together – by the sea at Caesarea Harbor, or at your location anywhere in Israel',
     icons: [
       'Unique Experience',
       'Group Activity',
@@ -143,6 +145,7 @@ export default function Company({ language, languageSettings }) {
             <h1 className='hero-title-company'>{t.title}</h1>
             <div className='hero-underline-company'></div>
           </div>
+          <p className='hero-subtitle-company'>{t.subtitle}</p>
         </section>
 
         <div className='videos-container'>

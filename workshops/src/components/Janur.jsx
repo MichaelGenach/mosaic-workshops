@@ -11,11 +11,12 @@ import photo171 from './images/photo171.jpg'
 import video5 from './videos/video5.mp4'
 
 // Icons migrated from react-icons to lucide-react (smaller bundle, better tree-shaking)
-import { Home as HomeIcon, Flame, Banknote, Sparkles } from 'lucide-react';
+import { Home as HomeIcon, Flame, Banknote, Sparkles, ArrowLeft, ArrowRight } from 'lucide-react';
 
 const translations = {
   he: {
     title: "ג'נור - תנור הקדרות המהפכני",
+    backHome: "חזרה לדף הבית",
     subtitle: "תנור הקדרות הקטן שמשנה את חוקי המשחק!",
     description: `הכירו את "ג'נור" – תנור קדרות קומפקטי ויעיל, שמאפשר לכם ליצור יצירות קרמיקה איכותיות בנוחות של הבית, בלי הצורך בתנור קדרות מסורתי גדול, מסורבל ויקר.`,
     features: [
@@ -50,6 +51,7 @@ const translations = {
   },
   en: {
     title: "Janur - The Revolutionary Pottery Kiln",
+    backHome: "Back to Home",
     subtitle: "The small pottery kiln that changes the game!",
     description: `Meet "Janur" – a compact and efficient pottery kiln that lets you create high-quality ceramic works comfortably at home, without needing a large, bulky, and expensive traditional kiln.`,
     features: [
@@ -87,12 +89,31 @@ const translations = {
 export default function Janur({ language, languageSettings }) {
   const t = translations[language];
   const settings = languageSettings[language];
+  // In RTL (Hebrew) "back" points right; in LTR (English) it points left.
+  const BackIcon = language === 'en' ? ArrowLeft : ArrowRight;
 
   return (
     <div id='mainDivJanur' style={{direction: settings.direction}}>
       <br /><br /><br />
       
       <FadeIn>
+        {/* Back to Home */}
+        <nav className='janur-back-nav' dir={settings.direction} aria-label={t.backHome}>
+          <Link
+            to={language === 'en' ? '/en' : '/'}
+            className='janur-back-btn'
+            onClick={() => {
+              requestAnimationFrame(() => {
+                window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+                setTimeout(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }), 50);
+              });
+            }}
+          >
+            <BackIcon size={18} aria-hidden='true' />
+            <span>{t.backHome}</span>
+          </Link>
+        </nav>
+
         {/* Hero Section */}
         <section className='janur-hero'>
           <div className='hero-content-janur'>
