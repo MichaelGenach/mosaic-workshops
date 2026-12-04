@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.644fd559.css",
-    "main.js": "/static/js/main.ced1afba.js",
+    "main.css": "/static/css/main.888778ae.css",
+    "main.js": "/static/js/main.de69d033.js",
     "static/js/787.71619633.chunk.js": "/static/js/787.71619633.chunk.js",
     "static/media/video12.mp4": "/static/media/video12.4f0cf774cb4f992a5a08.mp4",
     "static/media/yam.mp4": "/static/media/yam.dc0f4a06ec558ab15d52.mp4",
@@ -230,12 +230,12 @@
     "static/media/caesareaTour2.jpg": "/static/media/caesareaTour2.f0f75c852835e7c54beb.jpg",
     "static/media/photo171.jpg": "/static/media/photo171.79a8e98405b5ca06bfa7.jpg",
     "index.html": "/index.html",
-    "main.644fd559.css.map": "/static/css/main.644fd559.css.map",
-    "main.ced1afba.js.map": "/static/js/main.ced1afba.js.map",
+    "main.888778ae.css.map": "/static/css/main.888778ae.css.map",
+    "main.de69d033.js.map": "/static/js/main.de69d033.js.map",
     "787.71619633.chunk.js.map": "/static/js/787.71619633.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.644fd559.css",
-    "static/js/main.ced1afba.js"
+    "static/css/main.888778ae.css",
+    "static/js/main.de69d033.js"
   ]
 }

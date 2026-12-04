@@ -34,7 +34,7 @@ const translations = {
     toursFeature3: 'נופים מדהימים',
     toursPrice: 'מ-450₪',
     perPerson: 'לאדם',
-    perTour: 'לסיור',
+    perTour: 'לקבוצה',
     bookNow: 'הזמינו',
     viewPage: 'למעבר לעמוד',
     whatsIncluded: 'מה כלול?',

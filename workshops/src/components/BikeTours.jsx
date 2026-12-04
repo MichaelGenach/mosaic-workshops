@@ -815,6 +815,26 @@ export default function BikeTours({ language = 'he', languageSettings }) {
                     }
                     .bt-hero__stats { width: calc(100% - 24px); margin-top: 24px; }
                 }
+
+                /* =====================================================
+                   FIX: desktop hero grows with its content so the stats
+                   (duration / price / rating) are never clipped.
+                   Still at least a full screen tall.
+                   ===================================================== */
+                @media (min-width: 601px) {
+                    .bt-hero {
+                        height: auto;
+                        min-height: 100vh; min-height: 100svh;
+                        justify-content: center;
+                        padding-bottom: 2.5rem;
+                    }
+                    .bt-hero__content,
+                    [dir="ltr"] .bt-hero__content {
+                        top: 0;
+                        padding-top: 110px;
+                    }
+                    .bt-hero__stats { margin-top: 1.5rem; }
+                }
             `}</style>
         </div>
     );

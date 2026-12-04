@@ -60,6 +60,14 @@ const arrPhotoCarousel = [
 
 const phoneNumber = '0523948920';
 
+// Tzippori synagogue zodiac mosaic (6th c. CE) — Wikimedia Commons, public domain.
+// If it fails to load, the <img> falls back to the local BeitShearim photo.
+const tzipporiMosaic = 'https://commons.wikimedia.org/wiki/Special:FilePath/ZodiacMosaicTzippori.jpg?width=1000';
+const imgFallback = (e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = BeitShearim;
+};
+
 // WhatsApp: one number, one helper. Every WhatsApp button on this page builds
 // its link with waLink(<message matching the button's context>).
 const whatsappNumber = '9720523948920';
@@ -125,8 +133,8 @@ const pageTranslations = {
                     subtitle: 'קיסריה מריטימה',
                     desc: 'מנמל מפואר לזירת גלדיאטורים — כל אבן כאן זוכרת סיפור אחר',
                     fullDescription: 'קיסריה מריטימה - עיר הנמל המפוארת מזמינה אתכם למסע מרתק בזמן. במהלך הסיור נכיר את עתיקות קיסריה באופן מרתק, ונכיר גם מקומות פחות מוכרים ומרתקים לא פחות.',
-                    stats: [{ v: '5.0★', l: 'דירוג' }, { v: 'מ-450₪', l: 'לסיור' }, { v: '1–2h', l: 'משך' }],
-                    price: 'מ-₪450 לסיור',
+                    stats: [{ v: '5.0★', l: 'דירוג' }, { v: 'מ-450₪', l: 'לקבוצה' }, { v: '1–2h', l: 'משך' }],
+                    price: 'מ-₪450 לקבוצה',
                     rating: 5.0,
                     reviewsCount: 40,
                     highlights: ['פסלים עתיקים', 'פסיפסים מרהיבים', 'נמל קיסריה העתיק', 'העיר הצלבנית', 'המזח העתיק'],
@@ -145,8 +153,8 @@ const pageTranslations = {
                     subtitle: 'קיסריה מריטימה',
                     desc: 'רכיבה פנורמית לאורך חוף הים, בין אתרים ארכיאולוגיים עוצרי נשימה',
                     fullDescription: 'סיור אופניים מרתק המשלב רכיבה נעימה עם גילוי האתרים הארכיאולוגיים המרתקים של קיסריה. נרכב לאורך חוף הים, נבקר באקוודוקט הרומי ונעצור לקפה מול הגלים. המחיר הבסיסי הוא לסיור זוגי, וגדל בהתאם לגודל הקבוצה.',
-                    stats: [{ v: '4.8★', l: 'דירוג' }, { v: 'מ-500₪', l: 'לסיור' }, { v: '1.5–2h', l: 'משך' }],
-                    price: 'מ-₪500 לסיור',
+                    stats: [{ v: '4.8★', l: 'דירוג' }, { v: 'מ-500₪', l: 'לקבוצה' }, { v: '1.5–2h', l: 'משך' }],
+                    price: 'מ-₪500 קבוצה',
                     rating: 4.8,
                     reviewsCount: 20,
                     highlights: ['רכיבה לאורך חוף קיסריה', 'תצפית על נמל קיסריה העתיק', 'ביקור באקוודוקט הרומי', 'הפסקת קפה מול הים', 'נופים מרשימים', 'פסיפסים מרהיבים'],
@@ -165,8 +173,8 @@ const pageTranslations = {
                     subtitle: 'מרכז הארץ',
                     desc: 'מכנענים ועד עות\'מאנים — היסטוריה וטבע בסיור אחד בלתי נשכח',
                     fullDescription: 'גלו את האתרים הנסתרים והמרתקים ביותר במרכז הארץ. מתל אפק העתיק ועד מקורות הירקון — 4,000 שנות היסטוריה לצד טבע שופע ונחל זורם.',
-                    stats: [{ v: '4.8★', l: 'דירוג' }, { v: 'מ-450₪', l: 'לסיור' }, { v: '1–2h', l: 'משך' }],
-                    price: 'מ-₪450 לסיור',
+                    stats: [{ v: '4.8★', l: 'דירוג' }, { v: 'מ-450₪', l: 'לקבוצה' }, { v: '1–2h', l: 'משך' }],
+                    price: 'מ-₪450 לקבוצה',
                     rating: 4.8,
                     reviewsCount: 24,
                     highlights: ['תל אפק - עיר הכנענים העתיקה', 'אפולוניה - מבצר צלבני על הים', 'מקורות הירקון - טיול טבע מהמם ומרגיע'],
@@ -175,24 +183,44 @@ const pageTranslations = {
                     dedicatedPage: '/foot-tours',
                 },
                 {
-                    id: 'galilee',
-                    icon: '🏛️',
+                    id: 'beitShearim',
+                    icon: '🕯️',
                     accent: '#7b1fa2',
                     bg: null,
-                    badge: '✦ מיוחד',
+                    badge: '✦ אונסק"ו',
                     badgeType: 'special',
-                    title: 'בית שערים וציפורי',
-                    subtitle: 'הגליל התחתון',
-                    desc: 'קברי חציבה יהודיים ופסיפסים מדהימים — שני אתרי מורשת עולמיים בסיור אחד',
-                    fullDescription: 'בית שערים — אתר עולמי של קברי חציבה יהודיים מהתקופה הרומית. ציפורי — בירת הגליל העתיקה עם פסיפסים מדהימים ובית כנסת שמור. שני אתרים, סיור אחד בלתי נשכח.',
-                    stats: [{ v: '4.9★', l: 'דירוג' }, { v: 'מ-600₪', l: 'לסיור' }, { v: '1–2h', l: 'משך' }],
-                    price: 'מ-₪600 לסיור',
+                    title: 'בית שערים',
+                    subtitle: 'הגליל התחתון — אתר מורשת עולמית',
+                    desc: 'קברי חציבה יהודיים מפוארים מהתקופה הרומית — אתר אונסק"ו שמספר על ימי הסנהדרין ורבי יהודה הנשיא',
+                    fullDescription: 'בית שערים — אתר מורשת עולמית של אונסק"ו מאז 2015, ובו מערכת קברי חציבה (קטקומבות) מהתקופה הרומית. כאן נקבר רבי יהודה הנשיא, עורך המשנה, ובמערות נחשפו ארונות קבורה מאבן, כתובות ביוונית ועיטורים מרשימים. סיור אל אחד הסיפורים המרתקים בתולדות העם היהודי.',
+                    stats: [{ v: '4.9★', l: 'דירוג' }, { v: 'מ-600₪', l: 'לקבוצה' }, { v: '1–2h', l: 'משך' }],
+                    price: 'מ-₪600 לקבוצה',
                     rating: 4.9,
                     reviewsCount: 18,
-                    highlights: ['בית שערים – קברים יהודיים חשובים ומפוארים', 'ציפורי – בירת הגליל העתיקה', 'פסיפסים מהתקופה הרומית', 'בית כנסת שמור'],
-                    includes: ['מדריך מוסמך ומומחה', 'כניסה לאתרים', 'סיפורים מרתקים', 'תצפיות ייחודיות'],
+                    highlights: ['קטקומבות 14 ו-20 עם חזיתות מפוארות', 'ארונות קבורה מאבן (סרקופגים)', 'כתובות ביוונית ועיטורי מנורות', 'קבורת רבי יהודה הנשיא', 'אתר אונסק"ו מאז 2015'],
+                    includes: ['מדריך מוסמך ומומחה', 'סיפורים מרתקים', 'תצפיות ייחודיות'],
                     image: BeitShearim,
-                    dedicatedPage: null,
+                    dedicatedPage: '/foot-tours#beit-shearim',
+                },
+                {
+                    id: 'tzippori',
+                    icon: '🎨',
+                    accent: '#be185d',
+                    bg: null,
+                    badge: '🎨 פסיפסים',
+                    badgeType: 'mosaic',
+                    title: 'ציפורי',
+                    subtitle: 'הגליל התחתון — בירת הפסיפסים',
+                    desc: 'פסיפס "מונה ליזה של הגליל", בית כנסת עתיק עם גלגל המזלות ועיר רומית מרתקת — בירת הגליל הקדומה',
+                    fullDescription: 'ציפורי (ספוריס) — בירת הגליל בתקופה הרומית והביזנטית, ובה אחד מאוספי הפסיפסים היפים בישראל. נבקר בווילה הרומית עם פסיפס "מונה ליזה של הגליל", בבית הכנסת הקדום עם פסיפס גלגל המזלות, ובעיר הרומית המרתקת.',
+                    stats: [{ v: '4.9★', l: 'דירוג' }, { v: 'מ-600₪', l: 'לקבוצה' }, { v: '1–2h', l: 'משך' }],
+                    price: 'מ-₪600 לקבוצה',
+                    rating: 4.9,
+                    reviewsCount: 18,
+                    highlights: ['"מונה ליזה של הגליל" – פסיפס הדיוניסוס', 'בית הכנסת העתיק וגלגל המזלות', 'הרחובות הרומיים', 'המצודה ומוזיאון הממצאים', 'פסיפסים מהתקופה הרומית והביזנטית'],
+                    includes: ['מדריך מוסמך ומומחה', 'סיפורים מרתקים', 'תצפיות ייחודיות'],
+                    image: tzipporiMosaic,
+                    dedicatedPage: '/foot-tours#tzippori',
                 },
             ],
         },
@@ -273,8 +301,8 @@ const pageTranslations = {
                     subtitle: 'Caesarea Maritima',
                     desc: 'From magnificent harbor to gladiator arena — every stone remembers a different empire',
                     fullDescription: 'Caesarea Maritima - the magnificent port city invites you on a fascinating journey through time. Discover hidden and breathtaking spots most visitors never see.',
-                    stats: [{ v: '5.0★', l: 'Rating' }, { v: 'From ₪450', l: 'Per Tour' }, { v: '1–2h', l: 'Duration' }],
-                    price: 'From ₪450 per tour',
+                    stats: [{ v: '5.0★', l: 'Rating' }, { v: 'From ₪450', l: 'Per Group' }, { v: '1–2h', l: 'Duration' }],
+                    price: 'From ₪450 per Group',
                     rating: 5.0,
                     reviewsCount: 40,
                     highlights: ['Ancient statues', 'Stunning mosaics', 'Ancient Caesarea port', 'The Crusader city', 'The ancient pier'],
@@ -293,8 +321,8 @@ const pageTranslations = {
                     subtitle: 'Caesarea Maritima',
                     desc: 'Panoramic cycling along the blue coastline, between breathtaking archaeological sites',
                     fullDescription: 'A fascinating bike tour combining pleasant cycling with discovering Caesarea\'s remarkable archaeological sites. We ride along the coast, visit the Roman aqueduct, and stop for coffee by the waves. The base price is for a couple\'s tour, and increases with group size.',
-                    stats: [{ v: '4.8★', l: 'Rating' }, { v: 'From ₪500', l: 'Per Tour' }, { v: '1.5–2h', l: 'Duration' }],
-                    price: 'From ₪500 per tour',
+                    stats: [{ v: '4.8★', l: 'Rating' }, { v: 'From ₪500', l: 'Per Group' }, { v: '1.5–2h', l: 'Duration' }],
+                    price: 'From ₪500 per group',
                     rating: 4.8,
                     reviewsCount: 20,
                     highlights: ['Riding along the Caesarea coast', 'View of the ancient port', 'Visit to the Roman aqueduct', 'Coffee break by the sea', 'Impressive views', 'Spectacular mosaics'],
@@ -313,8 +341,8 @@ const pageTranslations = {
                     subtitle: 'Central Israel',
                     desc: 'From Canaanites to Ottomans — history and nature in one unforgettable tour',
                     fullDescription: 'Discover the most hidden and fascinating sites in central Israel. From ancient Tel Afek to the Yarkon Springs — 4,000 years of history alongside lush nature and a flowing river.',
-                    stats: [{ v: '4.8★', l: 'Rating' }, { v: 'From ₪450', l: 'Per Tour' }, { v: '1–2h', l: 'Duration' }],
-                    price: 'From ₪450 per tour',
+                    stats: [{ v: '4.8★', l: 'Rating' }, { v: 'From ₪450', l: 'Per Group' }, { v: '1–2h', l: 'Duration' }],
+                    price: 'From ₪450 per group',
                     rating: 4.8,
                     reviewsCount: 24,
                     highlights: ['Tel Afek – the ancient Canaanite city', 'Apollonia – a Crusader fortress on the sea', 'Yarkon Springs – a stunning nature walk'],
@@ -323,24 +351,44 @@ const pageTranslations = {
                     dedicatedPage: '/foot-tours',
                 },
                 {
-                    id: 'galilee',
-                    icon: '🏛️',
+                    id: 'beitShearim',
+                    icon: '🕯️',
                     accent: '#7b1fa2',
                     bg: null,
-                    badge: '✦ Exclusive',
+                    badge: '✦ UNESCO',
                     badgeType: 'special',
-                    title: 'Beit She\'arim & Tzippori',
-                    subtitle: 'Lower Galilee',
-                    desc: 'Ancient burial caves and stunning mosaics — two UNESCO World Heritage sites in one tour',
-                    fullDescription: 'Beit She\'arim — a UNESCO World Heritage site of Jewish burial caves from the Roman period. Tzippori — the ancient capital of the Galilee with stunning mosaics and a preserved synagogue.',
-                    stats: [{ v: '4.9★', l: 'Rating' }, { v: 'From ₪600', l: 'Per Tour' }, { v: '1–2h', l: 'Duration' }],
-                    price: 'From ₪600 per tour',
+                    title: 'Beit She\'arim',
+                    subtitle: 'Lower Galilee — World Heritage Site',
+                    desc: 'Magnificent Jewish rock-cut burial caves from the Roman period — a UNESCO site telling the story of the Sanhedrin and Rabbi Judah the Prince',
+                    fullDescription: 'Beit She\'arim — a UNESCO World Heritage site since 2015, with an extensive system of rock-cut catacombs from the Roman period. Rabbi Judah the Prince, compiler of the Mishnah, was buried here, and the caves hold stone sarcophagi, Greek inscriptions and impressive carvings. A tour into one of the most fascinating chapters of Jewish history.',
+                    stats: [{ v: '4.9★', l: 'Rating' }, { v: 'From ₪600', l: 'Per Group' }, { v: '1–2h', l: 'Duration' }],
+                    price: 'From ₪600 per group',
                     rating: 4.9,
                     reviewsCount: 18,
-                    highlights: ['Beit She\'arim – Jewish burial caves', 'Tzippori – ancient capital of the Galilee', 'Roman-era mosaics', 'Preserved ancient synagogue'],
-                    includes: ['Expert licensed guide', 'Site entry', 'Fascinating stories', 'Unique viewpoints'],
+                    highlights: ['Catacombs 14 & 20 with grand facades', 'Stone sarcophagi', 'Greek inscriptions & menorah carvings', 'Burial place of Rabbi Judah the Prince', 'UNESCO World Heritage since 2015'],
+                    includes: ['Expert licensed guide', 'Fascinating stories', 'Unique viewpoints'],
                     image: BeitShearim,
-                    dedicatedPage: null,
+                    dedicatedPage: '/foot-tours#beit-shearim',
+                },
+                {
+                    id: 'tzippori',
+                    icon: '🎨',
+                    accent: '#be185d',
+                    bg: null,
+                    badge: '🎨 Mosaics',
+                    badgeType: 'mosaic',
+                    title: 'Tzippori',
+                    subtitle: 'Lower Galilee — Capital of Mosaics',
+                    desc: 'The "Mona Lisa of the Galilee" mosaic, an ancient synagogue with a zodiac wheel and a fascinating Roman city  — the ancient capital of the Galilee',
+                    fullDescription: 'Tzippori (Sepphoris) — the capital of the Galilee in the Roman and Byzantine periods, home to one of the finest mosaic collections in Israel. We visit the Roman villa with the "Mona Lisa of the Galilee" mosaic, the ancient synagogue with its zodiac mosaic, and a fascinating Roman city.',
+                    stats: [{ v: '4.9★', l: 'Rating' }, { v: 'From ₪600', l: 'Per Group' }, { v: '1–2h', l: 'Duration' }],
+                    price: 'From ₪600 per group',
+                    rating: 4.9,
+                    reviewsCount: 18,
+                    highlights: ['"Mona Lisa of the Galilee" – the Dionysus mosaic', 'Ancient synagogue & zodiac wheel', 'The Roman streets', 'The citadel & finds museum', 'Roman and Byzantine mosaics'],
+                    includes: ['Expert licensed guide', 'Fascinating stories', 'Unique viewpoints'],
+                    image: tzipporiMosaic,
+                    dedicatedPage: '/foot-tours#tzippori',
                 },
             ],
         },
@@ -407,7 +455,7 @@ const AnimatedCounter = ({ end, duration = 2000, suffix = '' }) => {
     return <div ref={ref} className="animated-counter">{count}{suffix}</div>;
 };
 
-const TourCard = ({ data, t, language, index }) => {
+const TourCard = ({ data, t, language, index, isLast }) => {
     const [open, setOpen] = useState(false);
     const direction = language === 'he' ? 'rtl' : 'ltr';
     const tourWaLink = waLink(t.wa.tour(data.title));
@@ -431,7 +479,7 @@ const TourCard = ({ data, t, language, index }) => {
     return (
         <>
             <motion.div
-                className="uc-card"
+                className={`uc-card${isLast ? ' uc-card--last' : ''}`}
                 style={{ '--uc-accent': data.accent }}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -447,7 +495,7 @@ const TourCard = ({ data, t, language, index }) => {
                             {data.badge}
                         </div>
                     )}
-                    <img src={data.image} alt={data.title} className="uc-img" />
+                    <img src={data.image} alt={data.title} className="uc-img" onError={imgFallback} />
                     <div className="uc-img-overlay" />
                     <div className="uc-rating-pill">
                         ★ {data.rating} ({data.reviewsCount} {t.modal.reviews})
@@ -507,7 +555,7 @@ const TourCard = ({ data, t, language, index }) => {
                             dir={direction}
                         >
                             <div className="uc-modal-hero">
-                                <img src={data.image} alt={data.title} className="uc-modal-img" />
+                                <img src={data.image} alt={data.title} className="uc-modal-img" onError={imgFallback} />
                                 <div className="uc-modal-hero-overlay">
                                     <span className="uc-modal-eyebrow">{data.subtitle}</span>
                                     <h2 className="uc-modal-title">{data.title}</h2>
@@ -681,6 +729,7 @@ export default function EnhancedToursPage({ language = 'he', languageSettings })
                             t={t}
                             language={language}
                             index={index}
+                            isLast={index === tt.tours.length - 1 && tt.tours.length % 2 === 1}
                         />
                     ))}
                 </div>

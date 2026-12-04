@@ -14,10 +14,15 @@ import photo197 from './images/photo197.jpg';
 import photo211 from './images/photo211.jpg';
 import caesareaTour2 from './images/caesareaTour2.jpg';
 import cheesWine from './images/cheesWine.jpeg';
+import BeitShearim from './images/BeitShearim.jpeg';
 import caesareaTour from './videos/caesareaTour.mp4';
 import thumbNailTours from './images/thumbNailTours.png';
 
 const instaLink = 'https://www.instagram.com/art_music_explore/';
+
+// Tzippori synagogue zodiac mosaic (6th c. CE) — Wikimedia Commons, public domain.
+// If it fails to load, the <img> falls back to the local BeitShearim photo.
+const tzipporiMosaic = 'https://commons.wikimedia.org/wiki/Special:FilePath/ZodiacMosaicTzippori.jpg?width=1000';
 
 // WhatsApp: one number, one helper. Every WhatsApp button on this page builds
 // its link with waLink(<message matching the button's context>).
@@ -42,11 +47,11 @@ const T = {
             { v: '24+', l: 'ביקורות מצוינות' },
             { v: '4.9★', l: 'דירוג ממוצע' },
             { v: '1.5–2h', l: 'משך הסיור' },
-            { v: 'מ-500₪', l: 'לסיור' },
+            { v: 'מ-450₪', l: 'לסיור' },
         ],
         destinations: {
             tag: 'היעדים שלנו',
-            title: 'ארבעה עולמות — מסע אחד',
+            title: 'שישה עולמות — מסע אחד',
             items: [
                 {
                     icon: '🏛️', title: 'קיסריה העתיקה', subtitle: 'עיר הקיסרים ברגל',
@@ -71,6 +76,18 @@ const T = {
                     desc: 'נביעות מים צלולים, צמחייה ים-תיכונית עשירה — טיול קל ומרגיע בפארק הלאומי.',
                     color: '#2A7A4A', tags: ['טבע', 'נחלים', 'רגיעה'],
                     img: mekorotHayarkon,
+                },
+                {
+                    icon: '🕯️', title: 'בית שערים', subtitle: 'הגליל התחתון — אתר מורשת עולמית',
+                    desc: `אתר אונסק"ו מאז 2015 ובו קברי חציבה יהודיים מהתקופה הרומית. כאן נקבר רבי יהודה הנשיא, ובקטקומבות מחכים ארונות קבורה מאבן, כתובות ביוונית ועיטורי מנורות.`,
+                    color: '#8e44ad', tags: ['אונסק"ו', 'קטקומבות', 'התקופה הרומית'],
+                    img: BeitShearim,
+                },
+                {
+                    icon: '🎨', title: 'ציפורי', subtitle: 'הגליל התחתון — בירת הפסיפסים',
+                    desc: `בירת הגליל הקדומה ואחד מאוספי הפסיפסים היפים בישראל: "מונה ליזה של הגליל", בית כנסת עתיק עם גלגל המזלות ועיר רומית מרתקת.`,
+                    color: '#be185d', tags: ['פסיפסים', 'בית כנסת עתיק', 'עיר רומית מרתקת'],
+                    img: tzipporiMosaic,
                 },
             ],
         },
@@ -121,7 +138,7 @@ const T = {
         ],
         destinations: {
             tag: 'Our Destinations',
-            title: 'Four Worlds — One Journey',
+            title: 'Six Worlds — One Journey',
             items: [
                 {
                     icon: '🏛️', title: 'Ancient Caesarea', subtitle: 'City of Emperors on Foot',
@@ -146,6 +163,18 @@ const T = {
                     desc: 'Crystal-clear springs, rich Mediterranean vegetation — an easy, beautiful walk through the national park.',
                     color: '#2A7A4A', tags: ['Nature', 'Streams', 'Relaxation'],
                     img: mekorotHayarkon,
+                },
+                {
+                    icon: '🕯️', title: "Beit She'arim", subtitle: 'Lower Galilee — World Heritage Site',
+                    desc: "A UNESCO World Heritage site since 2015 with Jewish rock-cut burial caves from the Roman period. Rabbi Judah the Prince is buried here, and the catacombs hold stone sarcophagi, Greek inscriptions and menorah carvings.",
+                    color: '#8e44ad', tags: ['UNESCO', 'Catacombs', 'Roman Period'],
+                    img: BeitShearim,
+                },
+                {
+                    icon: '🎨', title: 'Tzippori', subtitle: 'Lower Galilee — Capital of Mosaics',
+                    desc: 'The ancient capital of the Galilee and home to some of the finest mosaics in Israel: the "Mona Lisa of the Galilee", an ancient synagogue with a zodiac wheel, and a fascinating Roman city.',
+                    color: '#be185d', tags: ['Mosaics', 'Ancient Synagogue', 'A fascinating Roman city'],
+                    img: tzipporiMosaic,
                 },
             ],
         },
@@ -177,14 +206,25 @@ const T = {
     },
 };
 
-const galleryImgs = [apolonia, telAfek, telAfek2, telAfek3, mekorotHayarkon, photo197, caesareaTour2, photo211];
+const galleryImgs = [apolonia, telAfek, telAfek2, telAfek3, mekorotHayarkon, photo197, caesareaTour2, photo211, BeitShearim];
+
+// Deep links from the "all tours" page open the matching tab:
+// /foot-tours#beit-shearim -> tab 4, /foot-tours#tzippori -> tab 5.
+// (#galilee kept as a backward-compatible alias for Beit She'arim.)
+const getInitialDestination = () => {
+    if (typeof window === 'undefined') return 0;
+    const hash = window.location.hash;
+    if (hash === '#beit-shearim' || hash === '#galilee') return 4;
+    if (hash === '#tzippori') return 5;
+    return 0;
+};
 
 export default function FootTours({ language = 'he', languageSettings }) {
     const t = T[language];
     const dir = t.dir;
     const [scrollY, setScrollY] = useState(0);
     const [activeImg, setActiveImg] = useState(null);
-    const [activeDestination, setActiveDestination] = useState(0);
+    const [activeDestination, setActiveDestination] = useState(getInitialDestination);
 
     useEffect(() => {
         const fn = () => setScrollY(window.scrollY);
@@ -192,7 +232,7 @@ export default function FootTours({ language = 'he', languageSettings }) {
         return () => window.removeEventListener('scroll', fn);
     }, []);
 
-    const active = t.destinations.items[activeDestination];
+    const active = t.destinations.items[activeDestination] || t.destinations.items[0];
 
     return (
         <div className="ft-page" dir={dir}>
@@ -265,7 +305,11 @@ export default function FootTours({ language = 'he', languageSettings }) {
                             </a>
                         </div>
                         <div className="ft-dest-panel__img">
-                            <img src={active.img} alt={active.title} />
+                            <img
+                                src={active.img}
+                                alt={active.title}
+                                onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = BeitShearim; }}
+                            />
                         </div>
                     </motion.div>
                 </AnimatePresence>
@@ -866,6 +910,26 @@ export default function FootTours({ language = 'he', languageSettings }) {
                         text-wrap: pretty; text-shadow: 0 2px 12px rgba(0,0,0,.7);
                     }
                     .ft-hero__stats { width: calc(100% - 24px); margin-top: 24px; }
+                }
+
+                /* =====================================================
+                   FIX: desktop hero grows with its content so the stats
+                   (duration / price / rating) are never clipped.
+                   Still at least a full screen tall.
+                   ===================================================== */
+                @media (min-width: 601px) {
+                    .ft-hero {
+                        height: auto;
+                        min-height: 100vh; min-height: 100svh;
+                        justify-content: center;
+                        padding-bottom: 2.5rem;
+                    }
+                    .ft-hero__content,
+                    [dir="ltr"] .ft-hero__content {
+                        top: 0;
+                        padding-top: 110px;
+                    }
+                    .ft-hero__stats { margin-top: 1.5rem; }
                 }
             `}</style>
         </div>

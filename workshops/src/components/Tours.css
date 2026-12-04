@@ -1880,3 +1880,27 @@
       text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
     }
   }
+
+
+
+  /* ============================================================
+   TZIPPORI BADGE + CENTER LAST CARD (odd number of tours)
+   ============================================================ */
+.uc-badge-mosaic {
+  background: rgba(190, 24, 93, 0.88);
+  color: #fff;
+}
+
+@media (min-width: 701px) {
+  .uc-card--last {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 12px);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .uc-card--last {
+    width: calc(50% - 9px);
+  }
+}
