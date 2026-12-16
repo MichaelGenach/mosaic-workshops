@@ -12,7 +12,7 @@ import photo215 from './images/photo215.jpg';
 import caesareaTour2 from './images/caesareaTour2.jpg';
 import cheesWine from './images/cheesWine.jpeg';
 import caesareaTour from './videos/caesareaTour.mp4';
-import thumbNailTours from './images/thumbNailTours.png';
+import thumbNailTours from './images/thumbNailTours.jpg';
 
 const instaLink = 'https://www.instagram.com/art_music_explore/';
 

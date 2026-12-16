@@ -8,7 +8,7 @@ import Footer from './Footer';
 
 import potteryPhoto from './images/photo257.jpeg';
 import toursPhoto from './images/caesareaTour2.jpg';
-import openPhoto from './images/thumbNailTours.png';
+import openPhoto from './images/thumbNailTours.jpg';
 import mosaicPhoto from './images/photo37.jpg';
 
 const whatsappNumber = '9720523948920';

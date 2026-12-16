@@ -12,6 +12,7 @@ const translations = {
       message: 'הודעה',
     },
     buttonText: 'שלח',
+    sendingText: 'שולח...',
     successMessage: 'תודה על פנייתך! נחזור אליך בהקדם.',
     consentPrefix: 'קראתי ואני מסכים/ה ל',
     consentLinkText: 'מדיניות הפרטיות',
@@ -25,6 +26,7 @@ const translations = {
       message: 'Message',
     },
     buttonText: 'Send',
+    sendingText: 'Sending...',
     successMessage: 'Thank you for your message! We will get back to you soon.',
     consentPrefix: 'I have read and agree to the',
     consentLinkText: 'Privacy Policy',
@@ -191,9 +193,9 @@ const ContactForm = ({ language, languageSettings }) => {
           <button
             type="submit"
             className="button"
-            disabled={loading || !consentChecked}
+            disabled={loading}
           >
-            {loading ? 'שולח...' : t.buttonText}
+            {loading ? t.sendingText : t.buttonText}
           </button>
         </div>
 

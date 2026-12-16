@@ -26,7 +26,7 @@ import photo214 from './images/photo214.jpg'
 import photo215 from './images/photo215.jpg'
 import photo255 from './images/photo255.jpg'
 import madregot from './videos/madregot.mp4'
-import thumbNailTours from './images/thumbNailTours.png'
+import thumbNailTours from './images/thumbNailTours.jpg'
 import yam from './videos/yam.mp4'
 import porfir from './videos/porfir.mp4'
 import tandemCaesarea from './images/tandemCaesarea.jpeg';

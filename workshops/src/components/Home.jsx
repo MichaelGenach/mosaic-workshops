@@ -10,8 +10,8 @@ import Footer from './Footer';
 import Reviews from './Reviews';
 import Pricing from './Pricing';
 import Contact from './Contact';
-import video1 from './videos/video1.mov'
-import thumbNail from './images/thumbNail.png';
+import video1 from './videos/video1.mp4'
+import thumbNail from './images/thumbNail.jpg';
 import photo74 from './images/photo74.jpg'
 import photo215 from './images/photo215.jpg'
 import photo196 from './images/photo196.jpg'
@@ -106,8 +106,8 @@ export default function Home({ language, languageSettings }) {
         <div className='frontTitleDiv'>
           <div id='moveDownHome'>
             <FadeIn>
-              <h1 id='title'>{t.title}</h1>
-              <p id='title2'>{t.subtitle}</p>
+              <p id='title'>{t.title}</p>
+              <h1 id='title2'>{t.subtitle}</h1>
 
               <MainButtons language={language} languageSettings={languageSettings} />
 

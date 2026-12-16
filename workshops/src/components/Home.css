@@ -79,6 +79,7 @@
 
 /* כותרת-על קטנה: שם המותג, אותיות גדולות עם ריווח */
 #title {
+  margin-top: 0;
   font-size: clamp(15px, 2.2vh, 20px);
   font-weight: 600;
   color: white;

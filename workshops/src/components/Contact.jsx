@@ -58,7 +58,7 @@ export default function Contact({ language, instaLink, languageSettings }) {
       {/* Hero Section */}
       <div className="contact-hero">
         <div className="hero-content">
-          <h1 className="contact-title">{contactTitle}</h1>
+          <h2 className="contact-title">{contactTitle}</h2>
           <div className="title-decoration"></div>
         </div>
       </div>

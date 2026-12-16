@@ -9,7 +9,7 @@ import Contact from './Contact';
 import Footer from './Footer';
 import MainButtons from './MainButtons';
 import PhotoCarousel from './PhotoCarousel';
-import thumbNailPotteryMainVideo from './images/thumbNailPotteryMainVideo.png'
+import thumbNailPotteryMainVideo from './images/thumbNailPotteryMainVideo.jpg'
 import mainVideoPottery from './videos/mainVideoPottery.mp4'
 import Reviews from './Reviews';
 import photo161 from './images/photo161.jpg'
@@ -80,7 +80,7 @@ import photo251 from './images/photo251.jpg'
 import photo252 from './images/photo252.jpg'
 import photo253 from './images/photo253.jpg'
 import photo254 from './images/photo254.jpg'
-import photo256 from './images/photo256.png'
+import photo256 from './images/photo256.jpg'
 import photo257 from './images/photo257.jpeg'
 import photo258 from './images/photo258.jpeg'
 import photo260 from './images/photo260.jpeg'
@@ -371,8 +371,8 @@ export default function Pottery({ language, languageSettings }) {
         {/* Videos Section */}
         <div id='twoPotteryVideosAndIcons'>
           <div id='twoPotteryVideos'>
-            <video id="video12" src={video12} autoPlay loop muted title="Pottery workshop video demo" />
-            <video id="video13" src={video13} autoPlay loop muted title="Pottery workshop video demo" />
+            <video id="video12" src={video12} autoPlay loop muted playsInline title="Pottery workshop video demo" />
+            <video id="video13" src={video13} autoPlay loop muted playsInline title="Pottery workshop video demo" />
           </div>
         </div>
 
